@@ -1,6 +1,6 @@
-# Orchestrix — Early Frontend Wireframes
+﻿# Orchestrix â€” Early Frontend Wireframes
 
-Status: Reviewed and approved as an initial planning artifact in P01-S03  
+Status: Reviewed and approved as an initial planning artifact in P01-S03
 Last updated: 6 December 2026
 
 ## 1. Purpose and design principles
@@ -20,11 +20,11 @@ Design principles:
 
 Proposed primary navigation:
 
-1. Dashboard — workspace overview, recent projects, tasks requiring attention.
-2. Projects — create and manage projects.
-3. Tasks — searchable/listable task history and statuses.
-4. Team — project/workspace membership and roles, subject to the approved permission model.
-5. Settings — account, workspace, and GitHub integration settings.
+1. Dashboard â€” workspace overview, recent projects, tasks requiring attention.
+2. Projects â€” create and manage projects.
+3. Tasks â€” searchable/listable task history and statuses.
+4. Team â€” project/workspace membership and roles, subject to the approved permission model.
+5. Settings â€” account, workspace, and GitHub integration settings.
 
 Project-level navigation exposes repository connections and project details. Task-specific navigation exposes execution history, current execution, diffs, tests, reviews, and approval.
 

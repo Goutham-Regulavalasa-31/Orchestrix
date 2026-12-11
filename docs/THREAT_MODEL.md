@@ -1,6 +1,6 @@
-# Orchestrix — Initial Threat Model
+﻿# Orchestrix â€” Initial Threat Model
 
-Status: Reviewed and approved as an initial planning artifact in P01-S03  
+Status: Reviewed and approved as an initial planning artifact in P01-S03
 Last updated: 6 December 2026
 
 ## 1. Purpose and scope
