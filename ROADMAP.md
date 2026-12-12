@@ -90,7 +90,7 @@ The primary path runs P01 through P16 in sequence. P07 API and data design can b
 - [x] **P01-S01:** Define users, supported repositories, task lifecycle, acceptance criteria, and MVP exclusions.
 - [x] **P01-S02:** Draw service boundaries, data flow, initial schema, and API contracts.
 - [x] **P01-S03:** Create early frontend wireframes and a threat model covering repository code, model output, and GitHub access. (`WIREFRAMES.md` and `THREAT_MODEL.md` reviewed and approved by the user on 6 December 2026; these remain design artifacts, not evidence of implemented or tested controls.)
-- [x] **P01-S04:** Record risks, milestones, initial benchmark cases, and architecture decisions. (`RISK_REGISTER.md`, `MILESTONE_CRITERIA.md`, and `BENCHMARK_PLAN.md` are approved; the user confirmed the consolidated ADR set D-001–D-010 in `DECISIONS.md` on 6 December 2026.)
+- [x] **P01-S04:** Record risks, milestones, initial benchmark cases, and architecture decisions. (`RISK_REGISTER.md`, `MILESTONE_CRITERIA.md`, and `BENCHMARK_PLAN.md` are approved; the user confirmed the consolidated ADR set D-001â€“D-010 in `DECISIONS.md` on 6 December 2026.)
 **P01-S02 approved architecture baseline (6 December 2026):**
 
 - **Service boundaries:** Next.js web app; Express application API; Python/FastAPI AI engine; LangGraph workflow orchestration; PostgreSQL durable storage; Redis Streams background-job coordination; controlled sandbox; GitHub App integration.
@@ -108,15 +108,15 @@ The primary path runs P01 through P16 in sequence. P07 API and data design can b
 **P01-S04 working scope:**
 - Build a risk register that distinguishes product/schedule, technical, AI-quality, security, integration, and cost risks; record likelihood, impact, mitigation, owner/phase, and residual risk.
 - Confirm milestone exit criteria for P01, P05, P06, P10, P12, P13, P15, and P16 without assigning fixed calendar dates.
-- Define initial benchmark cases for feature implementation, bug fixing, refactoring, security/maintainability improvement, and failure/adversarial handling. `BENCHMARK_PLAN.md` specifies B01–B05, prompts, acceptance criteria, expected checks, fixture plan, comparison protocol, metrics, and run-record fields. Immutable fixture commits and benchmark measurements remain pending P13.
-- Review architecture decisions and maintain stable ADR identifiers, status, rationale, alternatives, deferred choices, and consequences in `DECISIONS.md`. Existing D-001–D-010 are the initial ADR set; the user approved the consolidated set on 6 December 2026.
+- Define initial benchmark cases for feature implementation, bug fixing, refactoring, security/maintainability improvement, and failure/adversarial handling. `BENCHMARK_PLAN.md` specifies B01â€“B05, prompts, acceptance criteria, expected checks, fixture plan, comparison protocol, metrics, and run-record fields. Immutable fixture commits and benchmark measurements remain pending P13.
+- Review architecture decisions and maintain stable ADR identifiers, status, rationale, alternatives, deferred choices, and consequences in `DECISIONS.md`. Existing D-001â€“D-010 are the initial ADR set; the user approved the consolidated set on 6 December 2026.
 - Keep benchmark results as pending until runs are actually performed; do not invent baseline metrics.
 
 **P01-S04 risk register (6 December 2026):** The user approved the initial 15-entry project risk register in `RISK_REGISTER.md`. It covers scope/schedule, AI quality and prompt injection, sandbox isolation, repository intelligence, model availability/cost, background-job reliability, GitHub integration, data/application security, multi-agent complexity, infrastructure, evaluation quality, dependency execution, and architecture rework. Ratings are qualitative planning estimates; all entries remain open until mitigations have implementation and validation evidence. Detailed security scenarios remain in `THREAT_MODEL.md`.
 
-**P01-S04 status (6 December 2026):** Risk register and milestone exit criteria are approved. The user approved the five benchmark categories and comparison methodology; `BENCHMARK_PLAN.md` now specifies B01–B05. Fixture repositories, immutable commit SHAs, evaluation harness, and measurements remain pending P13. Existing ADRs D-001–D-010 have been reviewed, documented with rationale/alternatives/consequences, and explicitly approved by the user on 6 December 2026. P01-S04 is complete. No benchmark performance claim is made until measured.
+**P01-S04 status (6 December 2026):** Risk register and milestone exit criteria are approved. The user approved the five benchmark categories and comparison methodology; `BENCHMARK_PLAN.md` now specifies B01â€“B05. Fixture repositories, immutable commit SHAs, evaluation harness, and measurements remain pending P13. Existing ADRs D-001â€“D-010 have been reviewed, documented with rationale/alternatives/consequences, and explicitly approved by the user on 6 December 2026. P01-S04 is complete. No benchmark performance claim is made until measured.
 
-**P01 completion and handoff (6 December 2026):** P01-S01 through P01-S04 are complete as planning and architecture work. The user approved the consolidated ADR set D-001–D-010. The P01 handoff is recorded in `PHASE_HANDOFF.md`. No application implementation, benchmark execution, or security-control validation is claimed. P02 remains unstarted and requires explicit user approval.
+**P01 completion and handoff (6 December 2026):** P01-S01 through P01-S04 are complete as planning and architecture work. The user approved the consolidated ADR set D-001â€“D-010. The P01 handoff is recorded in `PHASE_HANDOFF.md`. No application implementation, benchmark execution, or security-control validation is claimed. P02 remains unstarted and requires explicit user approval.
 
 **Main risk:** Scope exceeds available time.
 
@@ -129,9 +129,9 @@ The primary path runs P01 through P16 in sequence. P07 API and data design can b
 - **Learn while implementing:** Docker Compose; environment variables; linting; formatting.
 - **Optional:** Workspace package managers.
 #### Implementation checklist
-- [ ] **P02-S01:** Create the repository structure and development instructions.
-- [ ] **P02-S02:** Configure local application services, PostgreSQL, Redis, and environment examples.
-- [ ] **P02-S03:** Add formatting, linting, basic automated checks, and CI foundations.
+- [x] **P02-S01:** Create the repository structure and development instructions.
+- [x] **P02-S02:** Configure local application services, PostgreSQL, Redis, and environment examples.
+- [x] **P02-S03:** Add formatting, linting, basic automated checks, and CI foundations.
 **Validation and completion:** Services start locally; documented checks pass on a clean setup; secrets are excluded from version control.
 **Main risk:** Machine resource limits or inconsistent local setup.
 
@@ -408,3 +408,17 @@ Advanced code indexing, additional programming languages, multiple production mo
 - [ ] Architecture, API, security, deployment, and operational documentation.
 - [ ] Professional README, diagrams, demonstration video, and evidence-backed resume descriptions.
 - [ ] AI Engineer and SDE interview preparation based on implemented work.
+
+## P02 completion evidence (12 December 2026)
+
+P02-S01 through P02-S03 are complete.
+
+- Repository structure, development instructions, Git initialization, and initial commits created.
+- PostgreSQL 18.6 verified locally; the `orchestrix` database was created and queried successfully.
+- Redis 7 Alpine configured through Docker Compose; container health check passed and `redis-cli ping` returned `PONG`.
+- `.env.example` created; `.env` is excluded by `.gitignore`.
+- Prettier, ESLint, Ruff, and pytest tooling configured.
+- `npm run check` passed locally. Python test execution is explicitly skipped while no Python test files exist.
+- GitHub Actions workflow passed on Ubuntu for commit `8f32c5a`.
+
+Limitation: A complete fresh-machine setup was not independently tested. PostgreSQL and Redis were verified on the development machine; the CI runner verified the code-quality pipeline.

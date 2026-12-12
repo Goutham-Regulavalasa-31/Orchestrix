@@ -1,4 +1,4 @@
-﻿# Orchestrix
+# Orchestrix
 
 Orchestrix is an AI-powered multi-agent software engineering
 platform designed to transform development requirements into
@@ -36,6 +36,6 @@ controlled, reviewable software changes.
 
 P01 - Product Scope and Architecture: Complete.
 
-P02 - Monorepo and Local Environment: In Progress.
+P02 - Monorepo and Local Environment: Complete.
 
 No application implementation is claimed at this stage.

@@ -1,7 +1,7 @@
 # Orchestrix Project Context
 
-Status: P01 product scope and architecture planning complete and approved | P01-S01 through P01-S04 complete; P02 not started
-Last updated: 6 December 2026
+Status: P01 and P02 complete; P03 awaiting explicit approval
+Last updated: 12 December 2026
 
 ## Product vision
 
@@ -76,14 +76,14 @@ The target system uses LangGraph to coordinate Planner, Developer, Tester, and R
 
 Primary path:
 
-1. `TASK_SUBMITTED` — user submits a development requirement.
-2. `PLANNING` — requirements are decomposed into a structured plan.
-3. `IMPLEMENTING` — Developer agent proposes code changes.
-4. `TESTING` — approved test commands run in the controlled execution environment.
-5. `REVIEWING` — implementation is assessed and findings are recorded.
-6. `REVISION` — actionable findings may be routed back for bounded changes and re-validation.
-7. `AWAITING_APPROVAL` — user inspects the plan, diff, test evidence, and review findings.
-8. `PR_CREATED` — after explicit approval, the approved change is committed to an isolated branch and a pull request is created.
+1. `TASK_SUBMITTED` â€” user submits a development requirement.
+2. `PLANNING` â€” requirements are decomposed into a structured plan.
+3. `IMPLEMENTING` â€” Developer agent proposes code changes.
+4. `TESTING` â€” approved test commands run in the controlled execution environment.
+5. `REVIEWING` â€” implementation is assessed and findings are recorded.
+6. `REVISION` â€” actionable findings may be routed back for bounded changes and re-validation.
+7. `AWAITING_APPROVAL` â€” user inspects the plan, diff, test evidence, and review findings.
+8. `PR_CREATED` â€” after explicit approval, the approved change is committed to an isolated branch and a pull request is created.
 
 Additional failure, cancellation, and rejection outcomes must be modeled. Exact state-transition rules, retry policy, and persistence details are deferred to the relevant implementation phases, particularly P07-P08. Creating a pull request does not mean merging it.
 
@@ -158,9 +158,24 @@ The user approved the five benchmark categories and fair-comparison methodology.
 
 ## P01-S04 architecture decision review
 
-`DECISIONS.md` contains the stable initial decision set D-001 through D-010. The P01-S04 review adds a consolidated index, rationale, alternatives, consequences, and implementation decisions intentionally deferred to later phases. The user explicitly approved the consolidated ADR set D-001–D-010 on 6 December 2026. Decisions intentionally deferred to later implementation phases remain open and must not be treated as approved.
+`DECISIONS.md` contains the stable initial decision set D-001 through D-010. The P01-S04 review adds a consolidated index, rationale, alternatives, consequences, and implementation decisions intentionally deferred to later phases. The user explicitly approved the consolidated ADR set D-001â€“D-010 on 6 December 2026. Decisions intentionally deferred to later implementation phases remain open and must not be treated as approved.
 
 
 ## P01 phase completion (6 December 2026)
 
-P01-S01 through P01-S04 are complete as product-scope and architecture planning. The user approved the consolidated ADR set D-001–D-010. See `PHASE_HANDOFF.md` for the next-phase handoff. No application code, software tests, benchmark measurements, or security-control validation are claimed as complete. P02 is not started and requires explicit user approval.
+P01-S01 through P01-S04 are complete as product-scope and architecture planning. The user approved the consolidated ADR set D-001â€“D-010. See `PHASE_HANDOFF.md` for the next-phase handoff. No application code, software tests, benchmark measurements, or security-control validation are claimed as complete. P02 is not started and requires explicit user approval.
+
+## P02 local environment established (12 December 2026)
+
+The repository structure and local development tooling have been established.
+
+- Node.js 24.12.0 and npm 11.6.2.
+- Python 3.13.5 with a root `.venv`.
+- PostgreSQL 18.6 running as a native Windows service; local `orchestrix` database created and connection verified.
+- Redis 7 Alpine running through Docker Compose, bound to localhost with persistent storage.
+- `.env.example` documents local connection variables; actual `.env` files are excluded from Git.
+- Prettier, ESLint, Ruff, and pytest are configured.
+- Root `npm run check` combines formatting, linting, and Python test discovery.
+- GitHub Actions CI passed on Ubuntu for commit `8f32c5a`.
+
+These are development-environment foundations, not application implementation or proof of production-grade isolation. No application functionality or application test coverage is claimed as complete.

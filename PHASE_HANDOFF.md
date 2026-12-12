@@ -1,57 +1,137 @@
-# Orchestrix — P01 Phase Handoff
+# Orchestrix — P02 Phase Handoff
 
-Date: 6 December 2026
-Status: P01 complete; P02 awaiting explicit user approval
+Date: 12 December 2026
+Status: P02 complete; P03 awaiting explicit user approval
 
-## 1. Completed in P01
+## 1. Completed phases
 
-- **P01-S01 — Product scope:** Initial audience, roles, GitHub-only provider, JavaScript/TypeScript with Node.js/Express focus, feature-development and existing-code-improvement task types, intended agent roles, task lifecycle, acceptance criteria, and MVP exclusions approved.
-- **P01-S02 — Architecture:** Next.js frontend, Express API, Python/FastAPI AI engine, LangGraph target orchestration, PostgreSQL durable state, Redis Streams job coordination, controlled sandbox, GitHub App, initial nine-entity schema, API groups, polling-first updates, and staged single-agent-to-multi-agent build sequence approved.
-- **P01-S03 — Wireframes and threat model:** `WIREFRAMES.md` and `THREAT_MODEL.md` reviewed and approved as planning artifacts.
-- **P01-S04 — Risks, milestones, benchmarks, ADRs:** `RISK_REGISTER.md`, `MILESTONE_CRITERIA.md`, and `BENCHMARK_PLAN.md` approved. Consolidated ADRs D-001–D-010 in `DECISIONS.md` explicitly approved.
+P01 — Product scope and architecture:
+- Product scope, architecture, wireframes, threat model, risk register, milestone criteria, benchmark plan, and ADRs D-001–D-010 approved.
+- No application implementation is claimed from P01.
 
-## 2. Key architecture constraints to preserve
+P02 — Monorepo and local environment:
+- P02-S01: Repository structure and development instructions established.
+- P02-S02: PostgreSQL, Redis, Docker Compose, and environment example configured.
+- P02-S03: Formatting, linting, Python quality tools, automated checks, and GitHub Actions CI configured.
 
-- Start with a modular architecture; avoid premature microservices.
-- Express owns authentication, authorization, application APIs, and approval enforcement.
-- PostgreSQL is the durable source of truth; Redis Streams coordinates background jobs.
-- Repository content and model output are untrusted.
-- Do not execute repository code directly on the application host. Docker alone is not proof of strong isolation.
-- Human approval is required before GitHub PR creation; automatic merging is excluded.
-- Build a single-Developer end-to-end MVP first (P05/P06 and later P07–P10 integration); add LangGraph orchestration in P11 and specialized agents in P12.
-- Minimize cost; no spending without explicit user approval.
+## 2. Verified environment
 
-## 3. Open/deferred decisions and work
+Development machine: Windows 11 / PowerShell 5.1.
 
-- Authentication/session mechanism, database migrations/constraints, and exact endpoint schemas: decide during P07.
-- Reliable database-to-queue dispatch and recovery semantics: decide during P08.
-- Exact sandbox technology and strength of isolation: validate during P06 and P14–P15.
-- Model provider/configuration and usage limits: decide during P03 with current availability/cost checks.
-- LangGraph checkpoint persistence and recovery: decide during P11–P12.
-- Deployment provider and public-execution policy: decide during P15.
-- Benchmark fixture repositories, immutable commits, evaluation harness and measured results: pending P13.
-- All initial risk-register items remain open until mitigations are implemented and validated.
+- Git: 2.51.0.windows.1
+- Node.js: 24.12.0
+- npm: 11.6.2
+- Python: 3.13.5
+- Docker Engine: 29.9.3
+- Docker Compose: 5.7.1
+- PostgreSQL: 18.6, native Windows service
+- Redis: 7 Alpine, Docker container
 
-## 4. Current implementation state
+PostgreSQL:
+- Service: `postgresql-x64-18`
+- Database: `orchestrix`
+- Owner: `postgres`
+- Local connection: `localhost:5432`
+- Authentication: `scram-sha-256`
+- Password was reset successfully; never store or share it in project documentation.
 
-No application code has been implemented. No software tests, benchmark runs, sandbox isolation tests, or security-control validations have been performed. P01 completion means the planning and architecture artifacts were approved; it does not mean the product is implemented.
+Redis:
+- Compose service: `redis`
+- Container: `orchestrix-redis`
+- Local address: `localhost:6379`
+- Bound to loopback only.
+- Health check passed; `redis-cli ping` returned `PONG`.
+- Persistent Docker volume: `orchestrix_redis_data`.
 
-## 5. Next phase — P02: Monorepo and local environment
+## 3. Tooling and commands
 
-**Roadmap estimate:** 20 hours. **Dependencies:** P01. **Priority:** MVP.
+Root Node package is configured as an ES module.
 
-**Objective:** Create a reproducible monorepo and local development environment.
+Installed tooling:
+- Prettier
+- ESLint 10.17.0
+- Ruff 0.17.7
+- pytest 9.2.0
 
-**Prerequisite topics (per ROADMAP.md):**
-- Must know: Git; monorepos; Node.js package management; Python virtual environments; Docker basics.
-- Learn while implementing: Docker Compose; environment variables; linting; formatting.
-- Optional: workspace package managers.
+Python virtual environment:
+- `.venv` at repository root.
+- `.venv` is ignored by Git.
 
-**Implementation steps:**
-- P02-S01: Create repository structure and development instructions.
-- P02-S02: Configure local application services, PostgreSQL, Redis, and environment examples.
-- P02-S03: Add formatting, linting, basic automated checks, and CI foundations.
+Important root commands:
+- `npm run format`
+- `npm run format:check`
+- `npm run lint`
+- `npm run lint:python`
+- `npm run format:python:check`
+- `npm run test:python`
+- `npm run check`
 
-**Completion checks:** Services start locally; documented checks pass on a clean setup; secrets are excluded from version control.
+`npm run check` passed locally. The Python test runner skips execution when no `test_*.py` files exist and preserves real pytest failures once tests are present.
 
-P02 has not started. Begin only after the user explicitly approves the phase transition.
+## 4. GitHub and CI evidence
+
+Repository:
+https://github.com/Goutham-Regulavalasa-31/Orchestrix
+
+Branch: `main`
+
+P02 commit:
+`8f32c5a` — `chore: configure development tooling and local infrastructure`
+
+GitHub Actions:
+- Workflow: Orchestrix CI
+- Run: #1
+- Job: `quality-checks`
+- Runner: `ubuntu-latest`
+- Conclusion: success
+
+Run:
+https://github.com/Goutham-Regulavalasa-31/Orchestrix/actions/runs/48931957086
+
+## 5. Important files
+
+- `apps/web/`
+- `apps/api/`
+- `apps/ai-engine/`
+- `packages/contracts/`
+- `infrastructure/`
+- `tests/`
+- `docker-compose.yml`
+- `.env.example`
+- `package.json`
+- `eslint.config.js`
+- `pyproject.toml`
+- `scripts/run_python_tests.py`
+- `.github/workflows/ci.yml`
+- `README.md`
+- `DEVELOPMENT.md`
+
+## 6. Limitations and outstanding work
+
+- No application implementation has started.
+- No actual Python application tests exist yet.
+- PostgreSQL and Redis were validated locally; a complete fresh-machine bootstrap has not been independently tested.
+- CI currently validates code quality and test discovery, not live PostgreSQL or Redis integration.
+- Docker alone is not proof of strong isolation for hostile repository code.
+- No spending has been approved or required for P02.
+
+## 7. Next phase — P03: Model integration and early evaluation
+
+Roadmap estimate: 25 hours.
+Dependency: P02.
+Priority: MVP.
+
+Prerequisites:
+- Must know: LLM APIs, prompts, structured outputs, JSON validation, token usage.
+- Learn while implementing: Tool calling, retries, timeouts, provider adapters.
+- Optional: Local model inference.
+
+Planned implementation:
+- P03-S01: Provider-independent model interface with a mock provider.
+- P03-S02: Structured response validation, failure handling, timeouts, bounded retries.
+- P03-S03: Token tracking, estimated costs, and per-task limits.
+- P03-S04: Reproducible evaluation fixture and baseline results.
+
+P03 completion requires mock-based tests, rejection of malformed outputs, and observable usage and limits. A real-provider check requires a suitable free option or explicit spending approval.
+
+Do not begin P03 until the user explicitly approves the phase transition.
