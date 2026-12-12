@@ -1,0 +1,22 @@
+{
+  "name": "orchestrix",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,yml,yaml}\"",
+    "lint": "eslint .",
+    "lint:python": "python -m ruff check .",
+    "format:python:check": "python -m ruff format --check .",
+    "test:python:collect": "python -m pytest --collect-only",
+    "check": "npm run format:check && npm run lint && npm run lint:python && npm run format:python:check && npm run test:python",
+    "test:python": "python scripts/run_python_tests.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  },
+  "type": "module"
+}
